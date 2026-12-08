@@ -20,7 +20,12 @@ def generate_rag_answer(question):
     if not question or not question.strip():
         raise ValueError("Please enter a question.")
 
-    api_key = os.getenv("GROQ_API_KEY")
+    # Read API key from Streamlit Cloud Secrets first.
+     # If unavailable, fall back to the local .env file.
+    try:
+        api_key = st.secrets["GROQ_API_KEY"]
+    except (KeyError, FileNotFoundError):
+         api_key = os.getenv("GROQ_API_KEY")
 
     if not api_key:
         raise RuntimeError("Groq API key is not configured.")
