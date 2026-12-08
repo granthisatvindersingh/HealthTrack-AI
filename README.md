@@ -1,113 +1,359 @@
 # HealthTrack AI
 
-HealthTrack AI is an educational Streamlit application that accepts symptom text and returns three possible condition labels using a machine-learning model trained on a small synthetic dataset.
+HealthTrack AI is an educational health application built with Python and Streamlit. It combines a machine-learning symptom prediction system with an additional Retrieval-Augmented Generation (RAG) health education assistant.
 
-> **Medical safety:** This is a software/ML demonstration only. It is not a medical device, diagnosis, or medical advice. The dataset is synthetic and the model is not clinically validated. Users should consult qualified healthcare professionals. Severe or emergency symptoms require urgent medical care.
+The application accepts symptom descriptions and returns three possible condition labels with model confidence scores. It also provides an educational assistant that retrieves relevant information from a curated health knowledge base and generates responses using a Groq-hosted language model.
+
+> **Medical Safety Disclaimer:** HealthTrack AI is a software and machine-learning demonstration only. It is not a medical device and does not provide medical diagnoses or treatment recommendations. Its machine-learning model uses a small synthetic dataset and has not been clinically validated. Predictions must not be used for medical decisions. Consult a qualified healthcare professional for medical concerns. Severe or emergency symptoms require urgent medical attention.
 
 ## Features
 
+### Machine Learning Symptom Prediction
 - Symptom input form with required-field validation.
-- TF-IDF text features and Logistic Regression classifier.
-- Top-three model scores for the available mock condition classes.
+- TF-IDF text feature extraction.
+- Logistic Regression classification model.
+- Top-three possible condition labels with model confidence scores.
 - Graceful handling of blank and unrecognised input.
-- Save and view reports using SQLite.
-- Model evaluation using a stratified hold-out test set.
+- Model training and evaluation using a stratified hold-out test set.
+
+### RAG-Based Health Education Assistant
+- Accepts general health education questions.
+- Uses Sentence Transformers to generate text embeddings.
+- Retrieves relevant information from a curated health knowledge base.
+- Uses cosine similarity for document retrieval.
+- Uses the Groq API to generate context-based educational responses.
+- Displays the sources used to generate responses.
+
+### Data Storage and Reliability
+- SQLite database for saving and viewing prediction reports.
+- Input validation and error handling.
+- Reusable model pipeline saved with Joblib.
+- Separate modules for prediction, database operations, retrieval, and language-model integration.
+
+## Technology Stack
+
+| Component | Technology |
+|---|---|
+| Programming language | Python |
+| User interface | Streamlit |
+| Machine learning | Scikit-learn |
+| Text feature extraction | TF-IDF |
+| Classification algorithm | Logistic Regression |
+| Model serialization | Joblib |
+| Database | SQLite |
+| Text embeddings | Sentence Transformers |
+| Similarity search | Cosine similarity |
+| Language model API | Groq |
+| Testing | Python unittest |
 
 ## Requirements
 
 - Python 3.11 or 3.12 recommended.
 - pip.
+- A Groq API key for the RAG health education assistant.
 
-## Setup and run (Windows PowerShell)
+The ML symptom prediction functionality does not require a Groq API key. The Groq key is needed for the RAG assistant.
+
+## Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd HealthTrack-AI
+```
+
+Replace `YOUR_GITHUB_REPOSITORY_URL` with your actual public GitHub repository URL.
+
+Alternatively, download the repository as a ZIP file and extract it.
+
+### 2. Create a virtual environment
+
+For Windows PowerShell:
 
 ```powershell
 python -m venv venv
+```
+
+Activate it:
+
+```powershell
 .\venv\Scripts\Activate.ps1
+```
+
+For Windows Command Prompt:
+
+```cmd
+venv\Scripts\activate.bat
+```
+
+### 3. Install dependencies
+
+```powershell
 pip install -r requirements.txt
+```
+
+### 4. Configure the Groq API key
+
+Create a `.env` file in the project root directory:
+
+```env
+GROQ_API_KEY=your_actual_groq_api_key
+```
+
+Replace the placeholder with your own Groq API key.
+
+**Important:** Never upload `.env` or your API key to GitHub. The `.env` file should remain excluded through `.gitignore`.
+
+If you are using Streamlit Community Cloud, configure the key through the application's Secrets settings:
+
+```toml
+GROQ_API_KEY = "your_actual_groq_api_key"
+```
+
+### 5. Train the machine-learning model
+
+Run:
+
+```powershell
 python train_model.py
+```
+
+This trains the classifier, prints the evaluation results, and saves the trained model to:
+
+```text
+models/symptom_model.joblib
+```
+
+Run this step before starting the application if the model file is not already available.
+
+### 6. Start the Streamlit application
+
+```powershell
 streamlit run app.py
 ```
 
-Open the local URL printed by Streamlit (usually http://localhost:8501).
+Open the local URL printed in the terminal, usually:
 
-For Command Prompt activation, use `venv\Scripts\activate.bat`.
+```text
+http://localhost:8501
+```
 
-## Model overview
+## Machine Learning Model Overview
 
-The training script reads `data/symptoms.csv`, splits the examples into training and hold-out test sets using stratification, and trains a scikit-learn Pipeline:
+The symptom prediction system uses a text-classification pipeline built with Scikit-learn.
 
-1. `TfidfVectorizer(ngram_range=(1, 2))` converts symptom text into weighted unigram and bigram features.
-2. `LogisticRegression` learns associations between those text features and the mock condition labels.
-3. The script prints hold-out accuracy and a classification report, then saves the pipeline with Joblib in `models/symptom_model.joblib`.
+### Training workflow
 
-The app loads that saved pipeline and displays the three largest class scores. These scores are not calibrated medical probabilities and should not be interpreted as a patient's actual chance of having a condition.
+1. The training script loads synthetic symptom descriptions and their corresponding mock condition labels from `data/symptoms.csv`.
+2. The dataset is divided into training and hold-out test sets using stratified splitting.
+3. `TfidfVectorizer` converts symptom text into numerical features using unigrams and bigrams.
+4. `LogisticRegression` learns patterns between the symptom features and mock condition labels.
+5. The trained pipeline is evaluated using hold-out accuracy and a classification report.
+6. Joblib saves the complete pipeline so that the application can reuse it without retraining every time.
+
+### Prediction workflow
+
+1. The user enters symptoms into the Streamlit interface.
+2. The application validates the input.
+3. The saved ML pipeline processes the symptom text.
+4. The classifier produces scores for the available mock condition classes.
+5. The application displays the three highest-scoring condition labels.
+
+The displayed scores are model scores, not calibrated medical probabilities. They must not be interpreted as the actual likelihood that a patient has a particular condition.
 
 ## Dataset
 
-The CSV contains synthetic symptom phrases and mock condition labels. It is intentionally small and designed only to demonstrate an end-to-end ML workflow. It must not be used for clinical decisions. The test split is drawn from the same synthetic dataset, so evaluation does not establish real-world medical performance.
+The model is trained using a small synthetic dataset containing symptom descriptions and mock condition labels.
 
-## Example
+The dataset includes these categories:
 
-Input:
+- Common Cold
+- Influenza-like Illness
+- Migraine
+- Allergic Rhinitis
+- Gastroenteritis-like Illness
+- Tension-Type Headache
+
+The dataset is intended only to demonstrate an end-to-end machine-learning workflow.
+
+The hold-out test set is drawn from the same synthetic dataset. Therefore, evaluation results do not establish real-world accuracy, clinical reliability, or medical usefulness.
+
+## RAG Health Education Assistant
+
+HealthTrack AI also includes a Retrieval-Augmented Generation pipeline as an additional feature.
+
+Unlike the ML prediction component, which classifies symptom text into predefined mock condition categories, the RAG assistant answers general health education questions using retrieved information.
+
+### RAG workflow
+
+1. The user submits a health-related question.
+2. Sentence Transformers, using `all-MiniLM-L6-v2`, converts the question into an embedding.
+3. The system compares the question embedding with embeddings of documents in the curated knowledge base.
+4. Cosine similarity is used to retrieve relevant information.
+5. The retrieved passages are provided as context to a Groq-hosted language model.
+6. The model generates an educational response based on the retrieved context.
+7. The application displays the response and its supporting sources.
+
+### Technologies used
+
+- Sentence Transformers for text embeddings.
+- `all-MiniLM-L6-v2` for semantic representation.
+- Cosine similarity for retrieval.
+- Groq API for language-model response generation.
+- Curated health documents with source references.
+
+The RAG assistant is an educational information feature. Retrieved information and generated responses may be incomplete or incorrect. It does not diagnose conditions or recommend treatment.
+
+## Example Usage
+
+### Symptom prediction
+
+**Example input:**
 
 ```text
 fever, headache, body aches
 ```
 
-Output:
+**Expected output:**
 
 - Three possible mock condition labels.
 - A model confidence score for each label.
 
-Exact scores depend on the trained model and dataset.
+Exact labels and scores depend on the trained model and dataset.
 
-Blank input displays: `Please enter at least one symptom`.
+**Input validation:**
 
-Input with no recognisable mock-dataset symptom terms displays: `Unable to predict conditions at this time`.
+An empty submission displays:
 
-## Save reports
+```text
+Please enter at least one symptom
+```
 
-Select **Save these results** below the predictions. Reports are stored locally in `healthtrack.db` using SQLite. This demo does not implement authentication or multi-user privacy controls, so do not enter real personal or medical information.
+Input that cannot be used to produce a prediction displays:
 
-## Tests
+```text
+Unable to predict conditions at this time
+```
 
-Train the model first, then run:
+### RAG assistant
+
+**Example question:**
+
+```text
+What are the common symptoms of the flu?
+```
+
+The assistant retrieves relevant health information and generates an educational response with supporting sources.
+
+## Saving Prediction Reports
+
+After receiving predictions, users can select **Save these results** to store a report.
+
+- Reports are stored locally in an SQLite database.
+- The default database file is `healthtrack.db`.
+- Saved reports can be viewed through the application.
+
+This demonstration does not implement authentication or multi-user privacy controls. Do not enter real personal or medical information.
+
+## Testing
+
+Train the model before running the tests:
+
+```powershell
+python train_model.py
+```
+
+Run the unit test suite:
 
 ```powershell
 python -m unittest discover -s tests -v
 ```
 
-## Project structure
+The tests are intended to check the application's implemented functionality and error-handling behaviour.
+
+## Project Structure
 
 ```text
 HealthTrack-AI/
+│
 ├── app.py
 ├── train_model.py
 ├── predictor.py
 ├── database.py
+├── health_rag.py
+├── groq_rag.py
 ├── requirements.txt
 ├── README.md
 ├── .gitignore
+│
 ├── data/
 │   └── symptoms.csv
+│
 ├── models/
+│   └── symptom_model.joblib
+│
+├── knowledge_base/
+│   ├── __init__.py
+│   └── health_documents.py
+│
 └── tests/
     └── test_app.py
 ```
 
-## Key design decisions
+## Key Design Decisions
 
-- Streamlit keeps the UI small and quick to build for a time-boxed prototype.
-- TF-IDF and Logistic Regression are lightweight, explainable baseline methods for text classification.
-- A scikit-learn Pipeline keeps preprocessing and classification together and avoids training/inference preprocessing drift.
-- SQLite provides simple local persistence without a separate database server.
-- The model and dataset are deliberately described as synthetic and non-clinical.
+- **Streamlit:** Selected to build an interactive web interface quickly without requiring a separate frontend framework.
+- **TF-IDF:** Converts symptom descriptions into numerical text features suitable for traditional machine-learning classification.
+- **Logistic Regression:** Provides a lightweight and interpretable baseline for a multi-class text-classification task.
+- **Scikit-learn Pipeline:** Keeps text preprocessing and classification together, reducing the risk of differences between training and prediction.
+- **SQLite:** Provides lightweight local persistence without requiring a separate database server.
+- **Sentence Transformers:** Generates semantic embeddings for retrieving relevant health information.
+- **Groq:** Provides access to a hosted language model for the additional RAG assistant.
+- **Modular architecture:** Separates UI, prediction, database, retrieval, and language-model functionality to make the project easier to understand and maintain.
 
-## AI usage
+## Limitations and Future Improvements
 
-Disclose the tools actually used when completing this project. Example wording (edit to match your real work):
+### Current limitations
 
-- **ChatGPT:** Used for planning, explanations, code review suggestions, and debugging assistance.
-- **Human verification:** I reviewed and ran the code, checked the input validation and error paths, trained the model, ran the tests, and verified the UI and SQLite save flow. I corrected any issues found during testing.
+- The symptom dataset is small and synthetic.
+- The model is not clinically validated.
+- Model scores are not calibrated medical probabilities.
+- The RAG knowledge base contains a limited collection of educational documents.
+- Generated responses may contain inaccuracies.
+- The local SQLite database does not provide authentication or multi-user privacy controls.
 
-Do not claim verification steps that you did not personally complete.
+### Possible future improvements
+
+- Expand the dataset using reliable, appropriately licensed sources.
+- Evaluate the model on larger and more representative datasets.
+- Improve validation and calibration of prediction scores.
+- Expand the curated health knowledge base.
+- Add stronger retrieval evaluation and document filtering.
+- Implement user authentication and secure database access.
+- Add more comprehensive automated tests and deployment monitoring.
+
+## AI Usage
+
+AI tools were used as development assistance during the creation of HealthTrack AI.
+
+### Tools used
+
+- **ChatGPT:** Used for project planning, understanding machine-learning and RAG concepts, implementation guidance, debugging assistance, code explanations, documentation, and presentation preparation.
+
+### Areas where AI assistance was used
+
+- Streamlit application development and interface improvements.
+- Machine-learning workflow explanations and implementation guidance.
+- Groq API and RAG integration guidance.
+- Debugging and resolving development issues.
+- README documentation and interview preparation.
+
+### Verification and modifications
+
+- Trained the machine-learning model using the synthetic dataset.
+- Tested the Groq API connection and RAG response generation.
+- Ran the application locally during development.
+- Reviewed and adjusted implementation based on errors encountered during development.
+
+The developer reviewed and tested the implementation during development. AI assistance was used as a development aid, and the project's limitations are documented above.
