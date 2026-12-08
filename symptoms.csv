@@ -1,0 +1,121 @@
+symptoms,condition
+"runny nose, sore throat, nasal congestion",Common Cold
+I have sneezing and mild cough,Common Cold
+sore throat with mild fatigue,Common Cold
+"watery eyes, blocked nose, and mild cough",Common Cold
+"nasal congestion, mild fatigue, scratchy throat",Common Cold
+I have watery eyes and blocked nose,Common Cold
+mild fatigue with runny nose,Common Cold
+"post nasal drip, sneezing, and blocked nose",Common Cold
+"scratchy throat, runny nose, sore throat",Common Cold
+I have post nasal drip and sneezing,Common Cold
+runny nose with nasal congestion,Common Cold
+"mild cough, watery eyes, and sneezing",Common Cold
+"sore throat, nasal congestion, mild fatigue",Common Cold
+I have mild cough and watery eyes,Common Cold
+nasal congestion with scratchy throat,Common Cold
+"blocked nose, post nasal drip, and watery eyes",Common Cold
+"mild fatigue, scratchy throat, runny nose",Common Cold
+I have blocked nose and post nasal drip,Common Cold
+scratchy throat with sore throat,Common Cold
+"sneezing, mild cough, and post nasal drip",Common Cold
+"fever, body aches, dry cough",Influenza-like Illness
+I have chills and muscle pain,Influenza-like Illness
+body aches with headache,Influenza-like Illness
+"fatigue, sore throat, and muscle pain",Influenza-like Illness
+"dry cough, headache, sweating",Influenza-like Illness
+I have fatigue and sore throat,Influenza-like Illness
+headache with fever,Influenza-like Illness
+"weakness, chills, and sore throat",Influenza-like Illness
+"sweating, fever, body aches",Influenza-like Illness
+I have weakness and chills,Influenza-like Illness
+fever with dry cough,Influenza-like Illness
+"muscle pain, fatigue, and chills",Influenza-like Illness
+"body aches, dry cough, headache",Influenza-like Illness
+I have muscle pain and fatigue,Influenza-like Illness
+dry cough with sweating,Influenza-like Illness
+"sore throat, weakness, and fatigue",Influenza-like Illness
+"headache, sweating, fever",Influenza-like Illness
+I have sore throat and weakness,Influenza-like Illness
+sweating with body aches,Influenza-like Illness
+"chills, muscle pain, and weakness",Influenza-like Illness
+"one sided headache, sensitivity to light, nausea",Migraine
+I have throbbing headache and sensitivity to sound,Migraine
+sensitivity to light with blurred vision,Migraine
+"visual aura, pain behind eye, and sensitivity to sound",Migraine
+"nausea, blurred vision, vomiting",Migraine
+I have visual aura and pain behind eye,Migraine
+blurred vision with one sided headache,Migraine
+"dizziness, throbbing headache, and pain behind eye",Migraine
+"vomiting, one sided headache, sensitivity to light",Migraine
+I have dizziness and throbbing headache,Migraine
+one sided headache with nausea,Migraine
+"sensitivity to sound, visual aura, and throbbing headache",Migraine
+"sensitivity to light, nausea, blurred vision",Migraine
+I have sensitivity to sound and visual aura,Migraine
+nausea with vomiting,Migraine
+"pain behind eye, dizziness, and visual aura",Migraine
+"blurred vision, vomiting, one sided headache",Migraine
+I have pain behind eye and dizziness,Migraine
+vomiting with sensitivity to light,Migraine
+"throbbing headache, sensitivity to sound, and dizziness",Migraine
+"sneezing, itchy eyes, runny nose",Allergic Rhinitis
+I have itchy nose and watery eyes,Allergic Rhinitis
+itchy eyes with pollen exposure,Allergic Rhinitis
+"nasal congestion, throat itching, and watery eyes",Allergic Rhinitis
+"runny nose, pollen exposure, seasonal symptoms",Allergic Rhinitis
+I have nasal congestion and throat itching,Allergic Rhinitis
+pollen exposure with sneezing,Allergic Rhinitis
+"dust allergy, itchy nose, and throat itching",Allergic Rhinitis
+"seasonal symptoms, sneezing, itchy eyes",Allergic Rhinitis
+I have dust allergy and itchy nose,Allergic Rhinitis
+sneezing with runny nose,Allergic Rhinitis
+"watery eyes, nasal congestion, and itchy nose",Allergic Rhinitis
+"itchy eyes, runny nose, pollen exposure",Allergic Rhinitis
+I have watery eyes and nasal congestion,Allergic Rhinitis
+runny nose with seasonal symptoms,Allergic Rhinitis
+"throat itching, dust allergy, and nasal congestion",Allergic Rhinitis
+"pollen exposure, seasonal symptoms, sneezing",Allergic Rhinitis
+I have throat itching and dust allergy,Allergic Rhinitis
+seasonal symptoms with itchy eyes,Allergic Rhinitis
+"itchy nose, watery eyes, and dust allergy",Allergic Rhinitis
+"diarrhea, stomach cramps, nausea",Gastroenteritis-like Illness
+I have loose stools and abdominal pain,Gastroenteritis-like Illness
+stomach cramps with watery diarrhea,Gastroenteritis-like Illness
+"vomiting, loss of appetite, and abdominal pain",Gastroenteritis-like Illness
+"nausea, watery diarrhea, stomach discomfort",Gastroenteritis-like Illness
+I have vomiting and loss of appetite,Gastroenteritis-like Illness
+watery diarrhea with diarrhea,Gastroenteritis-like Illness
+"digestive upset, loose stools, and loss of appetite",Gastroenteritis-like Illness
+"stomach discomfort, diarrhea, stomach cramps",Gastroenteritis-like Illness
+I have digestive upset and loose stools,Gastroenteritis-like Illness
+diarrhea with nausea,Gastroenteritis-like Illness
+"abdominal pain, vomiting, and loose stools",Gastroenteritis-like Illness
+"stomach cramps, nausea, watery diarrhea",Gastroenteritis-like Illness
+I have abdominal pain and vomiting,Gastroenteritis-like Illness
+nausea with stomach discomfort,Gastroenteritis-like Illness
+"loss of appetite, digestive upset, and vomiting",Gastroenteritis-like Illness
+"watery diarrhea, stomach discomfort, diarrhea",Gastroenteritis-like Illness
+I have loss of appetite and digestive upset,Gastroenteritis-like Illness
+stomach discomfort with stomach cramps,Gastroenteritis-like Illness
+"loose stools, abdominal pain, and digestive upset",Gastroenteritis-like Illness
+"pressure around head, neck tension, dull headache",Tension-Type Headache
+I have tight band headache and shoulder tension,Tension-Type Headache
+neck tension with stress,Tension-Type Headache
+"scalp tenderness, mild headache, and shoulder tension",Tension-Type Headache
+"dull headache, stress, pressure in forehead",Tension-Type Headache
+I have scalp tenderness and mild headache,Tension-Type Headache
+stress with pressure around head,Tension-Type Headache
+"tight neck muscles, tight band headache, and mild headache",Tension-Type Headache
+"pressure in forehead, pressure around head, neck tension",Tension-Type Headache
+I have tight neck muscles and tight band headache,Tension-Type Headache
+pressure around head with dull headache,Tension-Type Headache
+"shoulder tension, scalp tenderness, and tight band headache",Tension-Type Headache
+"neck tension, dull headache, stress",Tension-Type Headache
+I have shoulder tension and scalp tenderness,Tension-Type Headache
+dull headache with pressure in forehead,Tension-Type Headache
+"mild headache, tight neck muscles, and scalp tenderness",Tension-Type Headache
+"stress, pressure in forehead, pressure around head",Tension-Type Headache
+I have mild headache and tight neck muscles,Tension-Type Headache
+pressure in forehead with neck tension,Tension-Type Headache
+"tight band headache, shoulder tension, and tight neck muscles",Tension-Type Headache
