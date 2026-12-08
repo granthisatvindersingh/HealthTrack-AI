@@ -5,7 +5,13 @@ HealthTrack AI is an educational health application built with Python and Stream
 The application accepts symptom descriptions and returns three possible condition labels with model confidence scores. It also provides an educational assistant that retrieves relevant information from a curated health knowledge base and generates responses using a Groq-hosted language model.
 
 > **Medical Safety Disclaimer:** HealthTrack AI is a software and machine-learning demonstration only. It is not a medical device and does not provide medical diagnoses or treatment recommendations. Its machine-learning model uses a small synthetic dataset and has not been clinically validated. Predictions must not be used for medical decisions. Consult a qualified healthcare professional for medical concerns. Severe or emergency symptoms require urgent medical attention.
+## Live Demo
 
+**Try HealthTrack AI:** [Open the live application]([YOUR_STREAMLIT_APP_URL](https://healthtrack-ai.streamlit.app/))
+
+The application is deployed using Streamlit Community Cloud. You can explore the symptom prediction feature and the RAG-based health education assistant directly in your browser.
+
+> Note: This is an educational demonstration using synthetic data, not a medical diagnostic tool.
 ## Features
 
 ### Machine Learning Symptom Prediction
